@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+    --blueprint: #0ea5e9;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-engineering-50 text-engineering-900 overflow-x-hidden antialiased selection:bg-blueprint-100 selection:text-blueprint-900;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .structural-card {
+    @apply bg-white border border-engineering-200 rounded-sm shadow-sm hover:border-blueprint-400 transition-all duration-300 relative overflow-hidden;
+  }
+
+  .blueprint-accent {
+    @apply absolute top-0 left-0 w-1 h-full bg-blueprint-500;
+  }
+
+  .tech-label {
+    @apply font-mono text-[10px] uppercase tracking-[0.2em] text-engineering-500 font-bold;
+  }
+
+  .technical-heading {
+    @apply font-display font-bold tracking-tight text-engineering-900 leading-none;
+  }
+
+  .grid-drafting {
+    background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .blueprint-line {
+    @apply border-blueprint-200/50 border-dashed;
+  }
+
+  .btn-eng {
+    @apply inline-flex items-center justify-center px-6 py-3 border-2 border-engineering-900 text-engineering-900 font-bold uppercase tracking-widest text-xs hover:bg-engineering-900 hover:text-white transition-all duration-300 active:scale-95;
+  }
+
+  .btn-blueprint {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-blueprint-600 text-white font-bold uppercase tracking-widest text-xs hover:bg-blueprint-700 transition-all duration-300 shadow-technical;
+  }
+}
+
+/* Technical Dimensions UI */
+.dim-line {
+  @apply relative flex items-center justify-center w-full h-[1px] bg-engineering-200;
+}
+
+.dim-line::before,
+.dim-line::after {
+  content: '';
+  @apply absolute w-[1px] h-2 bg-engineering-300;
+}
+
+.dim-line::before {
+  @apply left-0;
+}
+
+.dim-line::after {
+  @apply right-0;
+}
+
+.technical-border {
+  @apply border-2 border-engineering-900 relative p-8;
+}
+
+.corner-accent {
+  @apply absolute w-4 h-4 border-2 border-blueprint-500;
+}
+
+.corner-tl {
+  @apply top-[-2px] left-[-2px] border-r-0 border-b-0;
+}
+
+.corner-tr {
+  @apply top-[-2px] right-[-2px] border-l-0 border-b-0;
+}
+
+.corner-bl {
+  @apply bottom-[-2px] left-[-2px] border-r-0 border-t-0;
+}
+
+.corner-br {
+  @apply bottom-[-2px] right-[-2px] border-l-0 border-t-0;
+}
+
+/* Custom Scrollbar for Engineering Look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-engineering-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-engineering-300 border-2 border-engineering-50 hover:bg-blueprint-500 transition-colors;
+}
+
+.font-technical {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
